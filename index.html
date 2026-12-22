@@ -154,13 +154,37 @@ h1, h2, h3 { text-wrap: balance; }
 .work figcaption .desc { display: block; margin-top: 6px; font-size: 16px; max-width: 52ch; }
 .note { color: var(--muted); font-size: 15px; margin-top: 28px; }
 
-.work li.lead img.portrait { aspect-ratio: 3 / 2; object-position: 50% 30%; }
-.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.thumbs.four { grid-template-columns: repeat(4, 1fr); }
-.work .thumbs img, .work li.lead .thumbs img { aspect-ratio: 4 / 3; }
-.thumbs.one { grid-template-columns: 1fr; }
-.work .thumbs.one img { aspect-ratio: 8 / 3; }
 .work li.lead figcaption .desc { max-width: 72ch; }
+/* Photo galleries: swipe or scroll the track, click a thumbnail, or open full screen */
+.gallery { position: relative; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 3px; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.track > img { flex: 0 0 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; cursor: zoom-in; border-radius: 0; }
+.work .gallery .track > img { aspect-ratio: 16 / 10; }
+.work li.lead .gallery .track > img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+.stage { position: relative; }
+.gbtn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(16, 24, 36, .62); color: #fff; font: 26px/1 var(--sans); cursor: pointer; display: grid; place-items: center; }
+.gbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.gbtn:hover { background: var(--accent-ink); }
+:root[data-theme="dark"] .gbtn:hover { background: #1f4f8f; }
+.gbtn[disabled] { opacity: 0; pointer-events: none; }
+.gbtn:focus-visible, .gthumbs button:focus-visible, .track:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gbtn.prev { left: 10px; } .gbtn.next { right: 10px; }
+.gcount { position: absolute; right: 10px; bottom: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(16, 24, 36, .62); color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.gthumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+.gthumbs button { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; opacity: .6; transition: opacity .15s; }
+.gthumbs button:hover, .gthumbs button[aria-current="true"] { opacity: 1; }
+.gthumbs button[aria-current="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+.work .gthumbs img { aspect-ratio: 4 / 3; }
+.gallery .cap { min-height: 1.4em; }
+.lightbox { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0d1218; color: #fff; }
+.lightbox[open] { display: flex; flex-direction: column; }
+.lightbox .stage { flex: 1; min-height: 0; }
+.lightbox .track { height: 100%; border-radius: 0; }
+.lightbox .track > img { height: 100%; object-fit: contain; cursor: default; }
+.lightbox .cap { margin: 0; padding: 12px 20px 18px; text-align: center; color: #dfe5ec; font-size: 16px; }
+.lightbox .track:focus-visible { outline: none; }
+.lightbox .close { top: 12px; right: 12px; transform: none; z-index: 1; }
 .work .cap { margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); max-width: none; }
 .project.textonly { grid-template-columns: 1fr; }
 
@@ -199,7 +223,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .project.feature .figure-hero { max-width: 100%; }
   .work { grid-template-columns: 1fr; gap: 28px; }
   .work li.lead .ph, .work li.lead img { aspect-ratio: 16 / 10; }
-  .thumbs.four { grid-template-columns: 1fr 1fr; }
   .rows li { grid-template-columns: 1fr; gap: 2px; }
   .scales { grid-template-columns: 1fr; }
 }
@@ -300,56 +323,71 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="body">
         <ul class="work">
           <li class="lead"><figure>
-            <img class="portrait" src="images/welber-souza-tbm-cora-coralina-breakthrough.jpg" alt="Welber S. de Souza in hard hat and safety vest in front of the cutterhead of the Cora Coralina tunnel boring machine" width="1410" height="940" loading="lazy">
-            <p class="cap">At the breakthrough of the Cora Coralina TBM, Guilherme Giorgi Station, São Paulo Metro Line 2-Green.</p>
-            <div class="thumbs four">
-              <img src="images/line2-green-tbm-cutterhead.jpg" alt="Cutterhead of a tunnel boring machine inside a Line 2-Green shaft" width="1600" height="1108" loading="lazy">
-              <img src="images/line2-green-tbm-segmental-lining-tunnel.jpg" alt="Line 2-Green tunnel with precast segmental lining" width="1600" height="1115" loading="lazy">
-              <img src="images/line2-green-rapadura-complex-shotcrete-tunnel.jpg" alt="Reinforcement mesh and shotcrete lining in a tunnel at the Rapadura Complex" width="1600" height="1127" loading="lazy">
-              <img src="images/line2-green-rapadura-complex-excavation.jpg" alt="Reinforced concrete slabs and columns under construction inside the Rapadura Complex excavation" width="1600" height="1135" loading="lazy">
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="At the breakthrough of the Cora Coralina TBM, Guilherme Giorgi Station, São Paulo Metro Line 2-Green." src="images/welber-souza-tbm-cora-coralina-breakthrough.jpg" alt="Welber S. de Souza in hard hat and safety vest in front of the cutterhead of the Cora Coralina tunnel boring machine" width="1410" height="940" loading="lazy">
+                <img data-cap="TBM cutterhead inside a Line 2-Green shaft." src="images/line2-green-tbm-cutterhead.jpg" alt="Cutterhead of a tunnel boring machine inside a Line 2-Green shaft" width="1600" height="1108" loading="lazy">
+                <img data-cap="Precast segmental lining of the TBM tunnel, Line 2-Green." src="images/line2-green-tbm-segmental-lining-tunnel.jpg" alt="Line 2-Green tunnel with precast segmental lining" width="1600" height="1115" loading="lazy">
+                <img data-cap="Reinforcement mesh and shotcrete lining, Rapadura Complex, Line 2-Green." src="images/line2-green-rapadura-complex-shotcrete-tunnel.jpg" alt="Reinforcement mesh and shotcrete lining in a tunnel at the Rapadura Complex" width="1600" height="1127" loading="lazy">
+                <img data-cap="Slabs and columns under construction, Rapadura Complex, Line 2-Green." src="images/line2-green-rapadura-complex-excavation.jpg" alt="Reinforced concrete slabs and columns under construction inside the Rapadura Complex excavation" width="1600" height="1135" loading="lazy">
+              </div>
+              <p class="cap">At the breakthrough of the Cora Coralina TBM, Guilherme Giorgi Station, São Paulo Metro Line 2-Green.</p>
             </div>
-            <p class="cap">TBM cutterhead, segmental lining, and works at the Rapadura Complex.</p>
             <figcaption><strong>Supervision of underground works, Line 2-Green</strong><span class="role">Lots 1, 5 and 6, 2022 to present</span><span class="desc">Supervision of TBM tunneling along the 8 km extension from Vila Prudente to Penha, four NATM tunnels for train parking, four underground stations (Vila Formosa, Santa Isabel, Guilherme Giorgi and Aricanduva) and five ventilation and emergency exit shafts.</span><span class="desc">The full extension takes 870,000 m³ of concrete, 64,000 t of steel (about nine Eiffel Towers) and 4.7 million m³ of excavation. Once it reaches Penha, it is expected to serve 320,000 more passengers every working day.</span></figcaption>
           </figure></li>
           <li class="lead"><figure>
             <figcaption><strong>Independent verification, Line 2-Green expansion</strong><span class="role">Contract manager, 2020 to present</span><span class="desc">Technical review of the structural calculations of Lots 2, 6, 7 and 8, Ponte Grande Station, Tamanduateí Yard and the Anália Franco substation: reinforced concrete, steel and deep foundations, including finite element models. Awarded Best and Largest Works 2024 by the Instituto de Engenharia.</span></figcaption>
           </figure></li>
           <li class="lead"><figure>
-            <img src="images/line15-silver-jardim-colonial-aerial.jpg" alt="Aerial view of Jardim Colonial Station with a monorail train arriving and pedestrian footbridges on both sides" width="1500" height="1000" loading="lazy">
-            <div class="thumbs four">
-              <img src="images/line15-silver-jardim-colonial-station.jpg" alt="Jardim Colonial Station seen from the street, with a monorail train on the elevated guideway" width="1600" height="1200" loading="lazy">
-              <img src="images/line15-silver-jardim-colonial-platform-roof.jpg" alt="Steel platform roof of Jardim Colonial Station under construction" width="1600" height="1200" loading="lazy">
-              <img src="images/line15-silver-jardim-colonial-footbridge-interior.jpg" alt="Interior of the enclosed steel footbridge at Jardim Colonial Station" width="1600" height="900" loading="lazy">
-              <img src="images/line15-silver-jardim-colonial-mezzanine-glazing.jpg" alt="Glass guardrail along the mezzanine of Jardim Colonial Station during construction" width="1600" height="1200" loading="lazy">
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="Jardim Colonial Station in operation, Line 15-Silver." src="images/line15-silver-jardim-colonial-aerial.jpg" alt="Aerial view of Jardim Colonial Station with a monorail train arriving and pedestrian footbridges on both sides" width="1500" height="1000" loading="lazy">
+                <img data-cap="Jardim Colonial Station seen from the street, Line 15-Silver." src="images/line15-silver-jardim-colonial-station.jpg" alt="Jardim Colonial Station seen from the street, with a monorail train on the elevated guideway" width="1600" height="1200" loading="lazy">
+                <img data-cap="Platform roof during construction, Jardim Colonial Station." src="images/line15-silver-jardim-colonial-platform-roof.jpg" alt="Steel platform roof of Jardim Colonial Station under construction" width="1600" height="1200" loading="lazy">
+                <img data-cap="Pedestrian footbridge, Jardim Colonial Station." src="images/line15-silver-jardim-colonial-footbridge-interior.jpg" alt="Interior of the enclosed steel footbridge at Jardim Colonial Station" width="1600" height="900" loading="lazy">
+                <img data-cap="Mezzanine glazing during construction, Jardim Colonial Station." src="images/line15-silver-jardim-colonial-mezzanine-glazing.jpg" alt="Glass guardrail along the mezzanine of Jardim Colonial Station during construction" width="1600" height="1200" loading="lazy">
+              </div>
+              <p class="cap">Jardim Colonial Station in operation, Line 15-Silver.</p>
             </div>
-            <p class="cap">Jardim Colonial Station: station in operation, platform roof, pedestrian footbridge and mezzanine glazing.</p>
             <figcaption><strong>Elevated monorail stations, Line 15-Silver</strong><span class="role">INGENIA for the São Paulo Metro, 2013 to 2021</span><span class="desc">Executive structural design and finite element modeling of the access buildings of Iguatemi Station and the external structures of São Mateus, Fazenda da Juta, Jardim Planalto, Sapopemba and Jardim Colonial stations, including 40 m steel pedestrian footbridges and 15 m cantilevered column corbels.</span></figcaption>
           </figure></li>
           <li><figure>
-            <img src="images/line17-gold-vila-cordeiro-footbridge.jpg" alt="Tubular steel footbridge and concrete access building of Vila Cordeiro Station under construction" width="1024" height="682" loading="lazy">
-            <div class="thumbs">
-              <img src="images/line17-gold-station-river-side.jpg" alt="Elevated Line 17-Gold station under construction beside a river and railway tracks" width="1024" height="682" loading="lazy">
-              <img src="images/line17-gold-station-steel-roof.jpg" alt="Steel roof structure of an elevated Line 17-Gold station under construction" width="1024" height="682" loading="lazy">
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="Footbridge and access building of Vila Cordeiro Station, Line 17-Gold." src="images/line17-gold-vila-cordeiro-footbridge.jpg" alt="Tubular steel footbridge and concrete access building of Vila Cordeiro Station under construction" width="1024" height="682" loading="lazy">
+                <img data-cap="Elevated station under construction, Line 17-Gold." src="images/line17-gold-station-river-side.jpg" alt="Elevated Line 17-Gold station under construction beside a river and railway tracks" width="1024" height="682" loading="lazy">
+                <img data-cap="Steel roof of an elevated station under construction, Line 17-Gold." src="images/line17-gold-station-steel-roof.jpg" alt="Steel roof structure of an elevated Line 17-Gold station under construction" width="1024" height="682" loading="lazy">
+              </div>
+              <p class="cap">Footbridge and access building of Vila Cordeiro Station, Line 17-Gold.</p>
             </div>
-            <p class="cap">Vila Cordeiro Station footbridge, and an elevated station under construction.</p>
             <figcaption><strong>Monorail works, Line 17-Gold</strong><span class="role">Project coordinator, 2018 to 2020</span><span class="desc">Construction supervision of the monorail guideway and stations; earlier, review and approval of design documents for the Line 5-Lilac expansion.</span></figcaption>
           </figure></li>
           <li><figure>
-            <img src="images/jacarei-wwtp-aerial-construction.jpg" alt="Aerial view of the Jacareí wastewater treatment plant under construction, with circular and rectangular concrete tanks" width="1600" height="1072" loading="lazy">
-            <div class="thumbs one">
-              <img src="images/jacarei-wwtp-aerial-completed.jpg" alt="Aerial view of the completed Jacareí wastewater treatment plant" width="550" height="393" loading="lazy">
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="Jacareí wastewater treatment plant during construction." src="images/jacarei-wwtp-aerial-construction.jpg" alt="Aerial view of the Jacareí wastewater treatment plant under construction, with circular and rectangular concrete tanks" width="1600" height="1072" loading="lazy">
+                <img data-cap="Jacareí wastewater treatment plant, completed." src="images/jacarei-wwtp-aerial-completed.jpg" alt="Aerial view of the completed Jacareí wastewater treatment plant" width="550" height="393" loading="lazy">
+              </div>
+              <p class="cap">Jacareí wastewater treatment plant during construction.</p>
             </div>
-            <p class="cap">Jacareí wastewater treatment plant, during construction and completed.</p>
             <figcaption><strong>Water and sanitation structures</strong><span class="role">Structural designer, 2018 to 2020</span><span class="desc">Executive structural design for the Jacareí wastewater treatment plant expansion, a stormwater pumping station and underground drainage galleries under the federal PAC sanitation program.</span></figcaption>
           </figure></li>
           <li><figure>
-            <img src="images/bim-ifc-model-audit-sapien.jpg" alt="Web application showing an IFC model of a circular shaft next to a list of elements with verification findings" width="1238" height="774" loading="lazy">
-            <p class="cap">IFC model audit in the document review application.</p>
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="IFC model audit in the document review application." src="images/bim-ifc-model-audit-sapien.jpg" alt="Web application showing an IFC model of a circular shaft next to a list of elements with verification findings" width="1238" height="774" loading="lazy">
+              </div>
+              <p class="cap">IFC model audit in the document review application.</p>
+            </div>
             <figcaption><strong>Automated BIM model verification</strong><span class="role">INGENIA, 2022 to present</span><span class="desc">IFC model auditing with buildingSMART IDS and Python (ifcopenshell), plus a web application for document review workflows, used on the Metro verification contracts.</span></figcaption>
           </figure></li>
           <li><figure>
-            <img src="images/vila-franca-de-xira-building.jpg" alt="Aerial view of the Santa Casa building in Vila Franca de Xira, Portugal" width="1194" height="669" loading="lazy">
-            <p class="cap">Santa Casa de Vila Franca de Xira, Portugal.</p>
+            <div class="gallery">
+              <div class="track">
+                <img data-cap="Santa Casa de Vila Franca de Xira, Portugal." src="images/vila-franca-de-xira-building.jpg" alt="Aerial view of the Santa Casa building in Vila Franca de Xira, Portugal" width="1194" height="669" loading="lazy">
+              </div>
+              <p class="cap">Santa Casa de Vila Franca de Xira, Portugal.</p>
+            </div>
             <figcaption><strong>Buildings, rooftops and international projects</strong><span class="role">2019 to present</span><span class="desc">NBR 6123 wind loading and lifeline systems for rooftop photovoltaic installations on hospitals and schools; the extension block of the Santa Casa de Vila Franca de Xira, Portugal, delivered in BIM; and container-based laboratory facilities in Arizona, USA.</span></figcaption>
           </figure></li>
         </ul>
@@ -394,9 +432,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h2>Teaching and mentoring</h2>
       <div class="body">
         <ul class="rows">
-          <li><span>Volunteer physics teacher<span class="sub">Curso Comunitário Bonsucesso (CCB), a free college-prep course for students from low-income communities in São Paulo. Co-author of a high school physics textbook in preparation.</span></span><span class="when">2015 to present</span></li>
-          <li><span>Co-advisor, undergraduate final thesis<span class="sub">IFSP. A finite element processor for the plane-strain analysis of circular and oval tunnel cross-sections, benchmarked against PLAXIS. Student: Aislan Paes; advisor: Prof. Cátia C. Silva.</span></span><span class="when">2026</span></li>
+          <li><span>Co-leader, TopoLab: topology optimization and 3D printing laboratory<span class="sub">SEDICITEC, Science and Technology Week, IFSP, São Paulo. Civil engineering undergraduates optimized a beam with a density-based method, printed it in 3D and tested it in a universal testing machine.</span></span><span class="when">2026</span></li>
+          <li><span>Co-advisor, undergraduate final thesis<span class="sub">IFSP. Development of a finite element processor for the plane-strain analysis of circular and oval tunnel cross-sections, with results benchmarked against PLAXIS. Student: Aislan Paes; advisor: Prof. Cátia C. Silva.</span></span><span class="when">2026 to present</span></li>
           <li><span>Instructor, short course<span class="sub">IFSP. Analysis of diaphragm walls via the finite difference method using Python and Matlab.</span></span><span class="when">2025</span></li>
+          <li><span>Volunteer physics teacher<span class="sub">Curso Comunitário Bonsucesso (CCB), Guarulhos, a free college-prep course for students from low-income communities. Co-author of a high school physics textbook in preparation.</span></span><span class="when">2015 to present</span></li>
           <li><span>Volunteer, technical assistance program for low-income housing<span class="sub">IFSP, design team in partnership with an NGO, coordinated by Dr. Alexandre Kenchian.</span></span><span class="when">2016 to 2018</span></li>
         </ul>
       </div>
@@ -451,4 +490,85 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   </div>
 </footer>
 
+<script>
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var icon = { prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6L6 18' };
+  function button(cls, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gbtn ' + cls; b.setAttribute('aria-label', label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + icon[cls] + '"/></svg>';
+    return b;
+  }
+  /* Adds arrows, counter and keyboard control to a track; returns go(index, instant) */
+  function setup(track, cap, onChange) {
+    var imgs = [].slice.call(track.children), n = imgs.length, now = 0;
+    var stage = document.createElement('div'); stage.className = 'stage';
+    track.parentNode.insertBefore(stage, track); stage.appendChild(track);
+    var prev = button('prev', 'Previous photo'), next = button('next', 'Next photo'), count = document.createElement('span');
+    count.className = 'gcount';
+    function show(i) {
+      now = i; prev.disabled = i === 0; next.disabled = i === n - 1;
+      count.textContent = (i + 1) + ' / ' + n; cap.textContent = imgs[i].dataset.cap;
+      if (onChange) onChange(i);
+    }
+    function go(i, instant) {
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: instant || calm ? 'instant' : 'smooth' });
+      if (instant) show(i);
+    }
+    if (n > 1) {
+      stage.append(prev, next, count); track.tabIndex = 0;
+      track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Photo gallery');
+      prev.onclick = function () { go(now - 1); }; next.onclick = function () { go(now + 1); };
+      track.addEventListener('scroll', function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== now && imgs[i]) show(i);
+      }, { passive: true });
+      stage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(now - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(now + 1); }
+      });
+      addEventListener('resize', function () { go(now, true); });
+    }
+    show(0);
+    return go;
+  }
+  function open(imgs, i, back) {
+    var d = document.createElement('dialog'); d.className = 'lightbox'; d.setAttribute('aria-label', 'Photo, full screen');
+    var t = document.createElement('div'); t.className = 'track';
+    imgs.forEach(function (m) { var c = m.cloneNode(); c.loading = 'eager'; c.removeAttribute('tabindex'); c.removeAttribute('role'); t.appendChild(c); });
+    var cap = document.createElement('p'); cap.className = 'cap';
+    var x = button('close', 'Close'); x.onclick = function () { d.close(); };
+    d.append(x, t, cap); document.body.appendChild(d);
+    var at = i, go = setup(t, cap, function (k) { at = k; });
+    document.documentElement.style.overflow = 'hidden'; d.showModal(); go(i, true);
+    if (imgs.length > 1) t.focus();
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { document.documentElement.style.overflow = ''; d.remove(); back(at); });
+  }
+  document.querySelectorAll('.gallery').forEach(function (g) {
+    var track = g.querySelector('.track'), cap = g.querySelector('.cap'), imgs = [].slice.call(track.children), thumbs = [];
+    var go = setup(track, cap, function (i) { thumbs.forEach(function (b, k) { b.setAttribute('aria-current', k === i); }); });
+    if (imgs.length > 1) {
+      var row = document.createElement('div'); row.className = 'gthumbs';
+      imgs.forEach(function (m, i) {
+        var b = document.createElement('button'), c = m.cloneNode(); b.type = 'button';
+        b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ': ' + m.dataset.cap); c.alt = '';
+        b.appendChild(c); b.onclick = function () { go(i); }; b.setAttribute('aria-current', i === 0);
+        row.appendChild(b); thumbs.push(b);
+      });
+      g.insertBefore(row, cap);
+    }
+    imgs.forEach(function (m, i) {
+      m.tabIndex = imgs.length > 1 ? -1 : 0; m.setAttribute('role', 'button');
+      function full() { open(imgs, i, function (k) { go(k, true); (imgs.length > 1 ? track : m).focus({ preventScroll: true }); }); }
+      m.addEventListener('click', full);
+      m.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); full(); } });
+    });
+    if (imgs.length > 1) track.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target === track) imgs[Math.round(track.scrollLeft / track.clientWidth)].click();
+    });
+  });
+})();
+</script>
 </body></html>
