@@ -154,6 +154,13 @@ h1, h2, h3 { text-wrap: balance; }
 .work figcaption .desc { display: block; margin-top: 6px; font-size: 16px; max-width: 52ch; }
 .note { color: var(--muted); font-size: 15px; margin-top: 28px; }
 
+.work li.lead img.portrait { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.thumbs.four { grid-template-columns: repeat(4, 1fr); }
+.work li.lead .thumbs img { aspect-ratio: 4 / 3; }
+.work .cap { margin: 8px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); max-width: none; }
+.project.textonly { grid-template-columns: 1fr; }
+
 /* Lists */
 .refs { list-style: none; padding: 0; margin: 0; }
 .refs li { padding: 10px 0; border-bottom: 1px solid var(--rule); max-width: 72ch; }
@@ -189,6 +196,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .project.feature .figure-hero { max-width: 100%; }
   .work { grid-template-columns: 1fr; gap: 28px; }
   .work li.lead .ph, .work li.lead img { aspect-ratio: 16 / 10; }
+  .thumbs.four { grid-template-columns: 1fr 1fr; }
   .rows li { grid-template-columns: 1fr; gap: 2px; }
   .scales { grid-template-columns: 1fr; }
 }
@@ -221,7 +229,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <li><a href="mailto:welber@ita.br">welber@ita.br</a></li>
           <li><a href="https://www.linkedin.com/in/welber-souza/">LinkedIn</a></li>
           <li><a href="http://lattes.cnpq.br/2304589483073536">Lattes</a></li>
-          <li><a href="https://orcid.org/"><span class="todo">ORCID</span></a></li>
+          <li><a href="https://orcid.org/0009-0003-1223-4197">ORCID</a></li>
         </ul>
       </div>
       <figure class="photo-hero">
@@ -263,8 +271,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <p>The elements are being implemented in the group's in-house finite element code and validated against full nonlinear analyses and experimental data, with application to the effect of riveting sequence on residual stresses and panel distortion.</p>
           </div>
         </article>
-        <article class="project">
-          <div class="ph"><span class="todo">Figure: pressure field or deformed airfoil</span></div>
+        <article class="project textonly">
           <div>
             <h3>Open-source CAD to CFD to FEM pipeline for airfoil loading</h3>
             <p class="meta">With F. L. S. Bussamra, E. B. Ferreira and A. Rocha de Faria. Manuscript in preparation.</p>
@@ -272,7 +279,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
         </article>
         <article class="project">
-          <div class="ph"><span class="todo">Figure: floor mesh from EDUCASYS</span></div>
+          <img src="images/educasys-floor-system-mesh.png" alt="EDUCASYS finite element model of a two-level building: meshed floor slabs supported by columns" width="672" height="624" loading="lazy">
           <div>
             <h3>Finite element mesh generation for building floor systems</h3>
             <p class="meta">Undergraduate research and B.S. thesis (EDUCASYS), IFSP, 2016 to 2018. Advisor: Edson Bispo Ferreira.</p>
@@ -289,35 +296,42 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="body">
         <ul class="work">
           <li class="lead"><figure>
-            <div class="ph"><span class="todo">Photo: elevated monorail station, Line 15-Silver (e.g. São Mateus or Iguatemi)</span></div>
+            <img class="portrait" src="images/welber-souza-tbm-cora-coralina-breakthrough.jpg" alt="Welber S. de Souza in hard hat and safety vest in front of the cutterhead of the Cora Coralina tunnel boring machine" width="1410" height="940" loading="lazy">
+            <p class="cap">At the breakthrough of the Cora Coralina TBM, Guilherme Giorgi Station, São Paulo Metro Line 2-Green.</p>
+            <div class="thumbs four">
+              <img src="images/line2-green-tbm-cutterhead.jpg" alt="Cutterhead of a tunnel boring machine inside a Line 2-Green shaft" width="1600" height="1108" loading="lazy">
+              <img src="images/line2-green-tbm-segmental-lining-tunnel.jpg" alt="Line 2-Green tunnel with precast segmental lining" width="1600" height="1115" loading="lazy">
+              <img src="images/line2-green-rapadura-complex-shotcrete-tunnel.jpg" alt="Reinforcement mesh and shotcrete lining in a tunnel at the Rapadura Complex" width="1600" height="1127" loading="lazy">
+              <img src="images/line2-green-rapadura-complex-excavation.jpg" alt="Reinforced concrete slabs and columns under construction inside the Rapadura Complex excavation" width="1600" height="1135" loading="lazy">
+            </div>
+            <p class="cap">TBM cutterhead, segmental lining, and works at the Rapadura Complex.</p>
+            <figcaption><strong>Supervision of underground works, Line 2-Green</strong><span class="role">Lots 1, 5 and 6, 2023 to present</span><span class="desc">Supervision of TBM and NATM tunnel excavation and underground stations for the São Paulo Metro.</span></figcaption>
+          </figure></li>
+          <li class="lead"><figure>
+            <img src="images/line15-silver-jardim-colonial-platform-roof.jpg" alt="Steel platform roof of Jardim Colonial Station under construction" width="1600" height="1200" loading="lazy">
+            <div class="thumbs">
+              <img src="images/line15-silver-jardim-colonial-footbridge-interior.jpg" alt="Interior of the enclosed steel footbridge at Jardim Colonial Station" width="1600" height="900" loading="lazy">
+              <img src="images/line15-silver-jardim-colonial-mezzanine-glazing.jpg" alt="Glass guardrail along the mezzanine of Jardim Colonial Station during construction" width="1600" height="1200" loading="lazy">
+            </div>
+            <p class="cap">Jardim Colonial Station: platform roof, pedestrian footbridge and mezzanine glazing.</p>
             <figcaption><strong>Elevated monorail stations, Line 15-Silver</strong><span class="role">Structural designer, INGENIA for the São Paulo Metro, 2016 to 2018</span><span class="desc">Executive structural design and finite element modeling of the access buildings of Iguatemi Station and the external structures of São Mateus, Fazenda da Juta, Jardim Planalto, Sapopemba and Jardim Colonial stations, including 40 m steel pedestrian footbridges and 15 m cantilevered column corbels.</span></figcaption>
           </figure></li>
           <li><figure>
-            <div class="ph"><span class="todo">Photo: Line 2-Green station or yard under construction</span></div>
             <figcaption><strong>Independent verification, Line 2-Green expansion</strong><span class="role">Contract manager, 2020 to present</span><span class="desc">Technical review of the structural calculations of Lots 2, 6, 7 and 8, Ponte Grande Station, Tamanduateí Yard and the Anália Franco substation: reinforced concrete, steel and deep foundations, including finite element models. Awarded Best and Largest Works 2024 by the Instituto de Engenharia.</span></figcaption>
           </figure></li>
           <li><figure>
-            <div class="ph"><span class="todo">Photo: TBM or NATM tunnel face, Line 2-Green</span></div>
-            <figcaption><strong>Supervision of underground works, Line 2-Green</strong><span class="role">Lots 1, 5 and 6, 2023 to present</span><span class="desc">Supervision of TBM and NATM tunnel excavation and underground stations for the São Paulo Metro.</span></figcaption>
-          </figure></li>
-          <li><figure>
-            <div class="ph"><span class="todo">Photo: Line 17-Gold monorail guideway</span></div>
             <figcaption><strong>Monorail works, Line 17-Gold</strong><span class="role">Project coordinator, 2018 to 2020</span><span class="desc">Construction supervision of the monorail guideway and stations; earlier, review and approval of design documents for the Line 5-Lilac expansion.</span></figcaption>
           </figure></li>
           <li><figure>
-            <div class="ph"><span class="todo">Photo: BIM model audit or IFC checker screen</span></div>
             <figcaption><strong>Automated BIM model verification</strong><span class="role">INGENIA, 2022 to present</span><span class="desc">IFC model auditing with buildingSMART IDS and Python (ifcopenshell), plus a web application for document review workflows, used on the Metro verification contracts.</span></figcaption>
           </figure></li>
           <li><figure>
-            <div class="ph"><span class="todo">Photo: Jacareí wastewater plant or pumping station</span></div>
             <figcaption><strong>Water and sanitation structures</strong><span class="role">Structural designer, 2018 to 2020</span><span class="desc">Executive structural design for the Jacareí wastewater treatment plant expansion, a stormwater pumping station and underground drainage galleries under the federal PAC sanitation program.</span></figcaption>
           </figure></li>
           <li><figure>
-            <div class="ph"><span class="todo">Photo: rooftop PV array or the Vila Franca de Xira building</span></div>
             <figcaption><strong>Buildings, rooftops and international projects</strong><span class="role">2019 to present</span><span class="desc">NBR 6123 wind loading and lifeline systems for rooftop photovoltaic installations on hospitals and schools; the extension block of the Santa Casa de Vila Franca de Xira, Portugal, delivered in BIM; and container-based laboratory facilities in Arizona, USA.</span></figcaption>
           </figure></li>
         </ul>
-        <p class="note">Photos should show public areas or previously published images; Metro construction sites usually carry disclosure restrictions.</p>
       </div>
     </div>
   </section>
@@ -388,8 +402,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <h2>Media</h2>
       <div class="body">
         <ul class="rows">
-          <li><span><a href="https://www.ifsp.edu.br/index.php/ultimas-noticias/5391-campus-sao-paulo-realiza-projeto-cafe-com-o-egresso">Campus São Paulo realiza projeto "Café com o Egresso"</a><span class="sub">IFSP. Coverage of the alumni program at which the Alumni Who Inspire award was presented.</span></span><span class="when"><span class="todo">2025</span></span></li>
-          <li><span><span class="todo">Add: coverage of the Instituto de Engenharia award or Metro works, with title, outlet and link</span></span><span class="when"></span></li>
+          <li><span><a href="https://www.ifsp.edu.br/index.php/ultimas-noticias/5391-campus-sao-paulo-realiza-projeto-cafe-com-o-egresso">Campus São Paulo realiza projeto "Café com o Egresso"</a><span class="sub">IFSP. Coverage of the alumni program at which the Alumni Who Inspire award was presented.</span></span><span class="when">2025</span></li>
         </ul>
       </div>
     </div>
@@ -413,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <footer>
   <div class="wrap">
     <span>Welber S. de Souza, São Paulo, Brazil</span>
-    <span>Last updated October 2026</span>
+    <span>Last updated December 2026</span>
   </div>
 </footer>
 
