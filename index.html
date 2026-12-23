@@ -489,6 +489,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <span>Welber S. de Souza, São Paulo, Brazil</span>
     <span>Last updated December 2026</span>
+    <span>Visit counts record network, approximate location, referral link and time on page. No cookies or IP addresses are stored.</span>
   </div>
 </footer>
 
@@ -570,6 +571,44 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (imgs.length > 1) track.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.target === track) imgs[Math.round(track.scrollLeft / track.clientWidth)].click();
     });
+  });
+})();
+</script>
+<script>
+/* Private visit counter: no cookies, no IP address stored */
+(function () {
+  var q = new URLSearchParams(location.search), me = q.get('me');
+  try {
+    if (me === '1') localStorage.setItem('skipCount', '1');
+    if (me === '0') localStorage.removeItem('skipCount');
+    if (localStorage.getItem('skipCount')) return;
+  } catch (e) {}
+  if (me === '1' || navigator.webdriver || !window.crypto || !crypto.randomUUID) return;
+  var id = crypto.randomUUID(), secs = 0, acted = false, sent = false, cv = false, ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  if (ref === location.hostname) ref = '';
+  function send() {
+    sent = true;
+    fetch('/v/hit', { method: 'POST', keepalive: true, body: JSON.stringify({ id: id, secs: secs, cv: cv, from: q.get('from') || '', ref: ref }) }).catch(function () {});
+  }
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
+    addEventListener(t, function (e) { if (e.isTrusted) acted = true; }, { passive: true });
+  });
+  /* Browsers fire one pointermove on load by themselves, so the pointer has to change position */
+  var px = null, py = null;
+  addEventListener('pointermove', function (e) {
+    if (!e.isTrusted) return;
+    if (px !== null && (e.clientX !== px || e.clientY !== py)) acted = true;
+    px = e.clientX; py = e.clientY;
+  }, { passive: true });
+  setInterval(function () {
+    if (document.visibilityState !== 'visible') return;
+    secs++;
+    if (!sent && acted && secs >= 10) send();
+  }, 1000);
+  document.addEventListener('visibilitychange', function () { if (sent && document.visibilityState === 'hidden') send(); });
+  document.querySelectorAll('a[href$=".pdf"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (e.isTrusted) { cv = true; send(); } });
   });
 })();
 </script>
