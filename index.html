@@ -489,7 +489,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <span>Welber S. de Souza, São Paulo, Brazil</span>
     <span>Last updated December 2026</span>
-    <span>Visit counts record network, approximate location, referral link and time on page. No cookies or IP addresses are stored.</span>
+    <span>Visit counts record network, approximate location, referral link, time on page, scroll depth and profile, CV or news links opened. No cookies or IP addresses are stored.</span>
   </div>
 </footer>
 
@@ -584,12 +584,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (localStorage.getItem('skipCount')) return;
   } catch (e) {}
   if (me === '1' || navigator.webdriver || !window.crypto || !crypto.randomUUID) return;
-  var id = crypto.randomUUID(), secs = 0, acted = false, sent = false, cv = false, ref = '';
+  var id = crypto.randomUUID(), secs = 0, acted = false, sent = false, clicks = [], news = [], depth = 0, ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   if (ref === location.hostname) ref = '';
   function send() {
     sent = true;
-    fetch('/v/hit', { method: 'POST', keepalive: true, body: JSON.stringify({ id: id, secs: secs, cv: cv, from: q.get('from') || '', ref: ref }) }).catch(function () {});
+    fetch('/v/hit', { method: 'POST', keepalive: true, body: JSON.stringify({ id: id, secs: secs, clicks: clicks, news: news, depth: depth, from: q.get('from') || '', ref: ref }) }).catch(function () {});
   }
   ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (t) {
     addEventListener(t, function (e) { if (e.isTrusted) acted = true; }, { passive: true });
@@ -601,14 +601,37 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     if (px !== null && (e.clientX !== px || e.clientY !== py)) acted = true;
     px = e.clientX; py = e.clientY;
   }, { passive: true });
+  /* How far down the page the visitor got; 100 means the end */
+  function measure() {
+    var d = Math.round((scrollY + innerHeight) / document.documentElement.scrollHeight * 100);
+    if (d >= 98) d = 100;
+    if (d > depth) { depth = d; if (d === 100 && sent) send(); }
+  }
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('load', measure);
   setInterval(function () {
     if (document.visibilityState !== 'visible') return;
     secs++;
     if (!sent && acted && secs >= 10) send();
   }, 1000);
   document.addEventListener('visibilitychange', function () { if (sent && document.visibilityState === 'hidden') send(); });
-  document.querySelectorAll('a[href$=".pdf"]').forEach(function (a) {
-    a.addEventListener('click', function (e) { if (e.isTrusted) { cv = true; send(); } });
+  var links = { cv: /\.pdf$/, linkedin: /linkedin\.com/, lattes: /lattes\.cnpq\.br/, orcid: /orcid\.org/ };
+  /* A linked photo has no text, so it takes the title of the text link to the same story */
+  function title(a) {
+    var same = [a].concat([].slice.call(document.querySelectorAll('#media a[href]'))).filter(function (x) { return x.href === a.href && x.textContent.trim(); })[0];
+    return (same ? same.textContent : a.host).trim().replace(/\s+/g, ' ').slice(0, 120);
+  }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var name = Object.keys(links).filter(function (k) { return links[k].test(a.href); })[0];
+    var story = !name && a.closest('#media') && a.host !== location.host;
+    if (!name && !story) return;
+    function opened(e) {
+      if (!e.isTrusted || e.button > 1) return;
+      var list = story ? news : clicks, item = story ? title(a) : name;
+      if (item && list.indexOf(item) < 0) list.push(item);
+      send();
+    }
+    a.addEventListener('click', opened); a.addEventListener('auxclick', opened);
   });
 })();
 </script>
